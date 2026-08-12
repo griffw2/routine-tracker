@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f4f5f3" />
+
+  <title>Routine</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <main class="app">
+
+    <section id="home-view" class="view">
+
+      <header class="top-header">
+
+        <div>
+          <h1>Routine</h1>
+          <p id="today-label"></p>
+        </div>
+
+        <div class="header-actions">
+
+          <button
+            id="manage-button"
+            class="header-button"
+            aria-label="Manage routines"
+          >
+            ☰
+          </button>
+
+          <button
+            id="add-button"
+            class="add-button"
+            aria-label="Add routine"
+          >
+            +
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <section
+        id="overdue-section"
+        class="routine-section"
+      >
+        <h2 class="overdue-heading">
+          Overdue
+        </h2>
+
+        <div id="overdue-list"></div>
+      </section>
+
+
+      <section
+        id="today-section"
+        class="routine-section"
+      >
+        <h2>Due Today</h2>
+
+        <div id="today-list"></div>
+      </section>
+
+
+      <section
+        id="upcoming-section"
+        class="routine-section"
+      >
+        <h2>Upcoming</h2>
+
+        <div id="upcoming-list"></div>
+      </section>
+
+
+      <div
+        id="nothing-due"
+        class="nothing-due"
+      >
+
+        <div class="done-icon">
+          ✓
+        </div>
+
+        <h2>You're caught up</h2>
+
+        <p>
+          Nothing is due in the next 7 days.
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <section
+      id="manage-view"
+      class="view hidden"
+    >
+
+      <header class="manage-header">
+
+        <button
+          id="back-button"
+          class="back-button"
+          aria-label="Back"
+        >
+          ←
+        </button>
+
+        <h1>Manage</h1>
+
+        <button
+          id="manage-add-button"
+          class="add-button small"
+          aria-label="Add routine"
+        >
+          +
+        </button>
+
+      </header>
+
+      <div id="manage-list"></div>
+
+    </section>
+
+  </main>
+
+
+
+  <dialog id="routine-dialog">
+
+    <form
+      id="routine-form"
+      class="dialog-form"
+    >
+
+      <div class="dialog-header">
+
+        <h2 id="dialog-title">
+          Add Routine
+        </h2>
+
+        <button
+          type="button"
+          id="dialog-close"
+          class="dialog-close"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <input
+        type="hidden"
+        id="routine-id"
+      />
+
+
+      <label>
+
+        Routine name
+
+        <input
+          id="routine-name"
+          type="text"
+          placeholder="Mow backyard"
+          required
+        />
+
+      </label>
+
+
+      <label>
+
+        Schedule type
+
+        <select id="schedule-type">
+
+          <option value="after">
+            X days after completion
+          </option>
+
+          <option value="fixed">
+            Every X days
+          </option>
+
+        </select>
+
+      </label>
+
+
+      <label>
+
+        Number of days
+
+        <input
+          id="interval-days"
+          type="number"
+          min="1"
+          value="4"
+          required
+        />
+
+      </label>
+
+
+      <label>
+
+        Next due date
+
+        <input
+          id="due-date"
+          type="date"
+          required
+        />
+
+      </label>
+
+
+      <div
+        id="schedule-description"
+        class="schedule-description"
+      ></div>
+
+
+      <div class="dialog-actions">
+
+        <button
+          type="button"
+          id="cancel-button"
+          class="secondary-button"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="primary-button"
+        >
+          Save
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+
+  <dialog id="history-dialog">
+
+    <div class="history-dialog-content">
+
+      <div class="dialog-header">
+
+        <div>
+
+          <h2 id="history-title">
+            History
+          </h2>
+
+          <p
+            id="history-schedule"
+            class="history-schedule"
+          ></p>
+
+        </div>
+
+        <button
+          id="history-close"
+          class="dialog-close"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <div id="history-content"></div>
+
+    </div>
+
+  </dialog>
+
+
+
+  <div
+    id="undo-bar"
+    class="undo-bar hidden"
+  >
+
+    <span id="undo-message">
+      Completed
+    </span>
+
+    <button id="undo-button">
+      Undo
+    </button>
+
+  </div>
+
+
+  <script src="app.js"></script>
+
+</body>
+</html>
